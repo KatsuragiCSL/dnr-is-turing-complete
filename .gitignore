@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+build/
+_prof*/
+_metadata/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc

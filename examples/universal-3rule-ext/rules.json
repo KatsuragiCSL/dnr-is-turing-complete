@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\3\\1</title><meta http-equiv='refresh' content='0;url=http://127.0.0.1/cts/\\2,\\1/\\3\\1'>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/1([01]*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\3</title><meta http-equiv='refresh' content='0;url=http://127.0.0.1/cts/\\2,\\1/\\3'>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/0([01]*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>HALT:\\2</title><h1>HALT: \\2</h1>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([^/]*)/(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

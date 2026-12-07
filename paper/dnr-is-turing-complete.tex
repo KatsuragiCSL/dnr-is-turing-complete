@@ -1,0 +1,280 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\columnsep}{18pt}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  framerule=0.4pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt,
+  columns=fullflexible,
+  keepspaces=true,
+}
+
+\newcommand{\dnr}{\texttt{declarativeNetRequest}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\subst}{\operatorname{subst}}
+\newcommand{\dom}{\operatorname{dom}}
+
+\title{\textbf{\texttt{declarativeNetRequest} is Turing-complete}}
+\author{Chan Shue Long}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chrome Extensions Manifest V3 replaces the JavaScript-based \texttt{webRequest} blocking API with \dnr{} (DNR), a static JSON rule engine evaluated natively by the browser without executing extension code per request. Pattern matching is restricted to Google's RE2 regular expression engine, which runs in linear time and forbids backreferences and lookarounds.
+
+We prove that DNR's redirect mechanism is nevertheless Turing-complete under idealized unbounded-redirect semantics, with zero JavaScript, zero service workers, and zero backend servers. Any deterministic single-tape Turing machine with transition function $\delta$ compiles directly into $2|\delta|+1$ static DNR rules with 1:1 step count and linear tape encoding. Furthermore, by simulating Cook's Cyclic Tag Systems, we exhibit a \emph{fixed} universal ruleset requiring \textbf{only two static JSON rules} in the abstract model (plus one optional display rule in real browsers, for three rules in practice), bypassing Manifest V3's cap of 1,000 static \texttt{regexFilter} rules altogether. In real Chromium browsers, where \texttt{kMaxRedirects = 20} aborts chains of pure HTTP redirects, we combine zero-JS DNR with a non-computing, state-carrying \texttt{data:text/html} \texttt{<meta http-equiv="refresh">} trampoline and $B$-step redirect batching to achieve unbounded step counts. We verify all constructions end-to-end in Microsoft Edge~158 (Chromium~158), including full step-by-step Chrome DevTools Protocol (CDP) trace verification for the universal machine.
+\end{abstract}
+
+\section{Introduction}
+
+In Chrome Extensions Manifest V3 (MV3), Google deprecated blocking listeners in the \texttt{webRequest} API in favor of \dnr{} (DNR)~\cite{chrome-dnr}. Rather than invoking an extension's JavaScript callback on every network request, an extension supplies static JSON rulesets that the browser evaluates natively, without waking a service worker or exposing request payloads to extension code. DNR provides no explicit loops, mutable variables, or imperative control flow, and restricts regular expressions to Google's RE2 engine~\cite{re2}, which recognizes only regular languages.
+
+Throughout this paper, every extension we construct consists strictly of two static files, \texttt{manifest.json} and \texttt{rules.json}, with zero lines of JavaScript, no service worker, no content scripts, and no external HTTP server. Requests to a dummy loopback host (\texttt{http://127.0.0.1/...}) are intercepted by DNR before any socket is opened.
+
+A single redirect terminates in finite time, and Chromium aborts any chain exceeding 20 consecutive HTTP redirects (\texttt{kMaxRedirects = 20} in \texttt{net/url\_request/url\_request.h}~\cite{chromium-src}) with \texttt{ERR\_TOO\_MANY\_REDIRECTS}. Thus, pure HTTP redirects alone cannot run for more than 20 steps in an unmodified browser. Following Dolan's separation of computation from looping~\cite{dolan2013mov}, we first analyze idealized DNR semantics without a hop cap (Sections~\ref{sec:tm} and~\ref{sec:utm}) and prove that pure DNR redirects are Turing-complete and 2-rule universal. Section~\ref{sec:trampoline} then shows how combining zero-JS DNR with a non-computing, state-carrying \texttt{data:text/html} \texttt{<meta http-equiv="refresh">} trampoline resets the redirect counter to enable arbitrary step counts in real browsers.
+
+\section{Abstract DNR Machine Model}
+\label{sec:model}
+
+Let $\mathcal{A}$ be the finite ASCII URL alphabet. A \emph{DNR redirect rule} is a 5-tuple $r = (\mathrm{id}, p, \phi, \sigma, c)$, where $\mathrm{id} \in \mathbb{N}^+$ is a unique identifier, $p \in \mathbb{N}^+$ is an integer priority, $\phi$ is a valid RE2 regular expression with $m \ge 0$ capturing groups (no backreferences or lookarounds), $\sigma$ is a substitution template referencing captured substrings $\backslash 1, \dots, \backslash m$, and $c \in \{\mathsf{true}, \mathsf{false}\}$ is \texttt{isUrlFilterCaseSensitive}. In Chromium MV3, $c$ defaults to \texttt{false}, which silently folds uppercase and lowercase tape symbols (e.g., \texttt{X} and \texttt{x}); all rules in our constructions explicitly set $c = \mathsf{true}$.
+
+\begin{definition}[Single-Step DNR Semantics]
+Let $R$ be a finite set of DNR redirect rules and let $u \in \mathcal{A}^*$ be a URL. Denote the set of matching rules by
+\[
+M_R(u) = \bigl\{\, r \in R \;\big|\; \phi_r \text{ matches } u \text{ under } c_r \,\bigr\},
+\]
+where matching is case-sensitive whenever $c_r = \mathsf{true}$. If $M_R(u) = \emptyset$, then $u$ is \emph{terminal} and no transition occurs. Otherwise, let $p_{\max} = \max_{r \in M_R(u)} p_r$. Whenever there is a unique rule $r^* \in M_R(u)$ of priority $p_{\max}$, we define the one-step transition relation
+\[
+u \to_R \subst(\sigma_{r^*}, u),
+\]
+where $\subst(\sigma_{r^*}, u)$ is the string obtained by replacing the first match of $\phi_{r^*}$ in $u$ with $\sigma_{r^*}$ (substituting RE2 capture groups). Because every pattern $\phi_r$ in our constructions is anchored with \texttt{\^{}...\textdollar}, each substitution rewrites the entire URL.
+\end{definition}
+
+All rulesets constructed below are unambiguous at $p_{\max}$, so tie-breaking never enters any proof. In Sections~\ref{sec:tm} and~\ref{sec:utm}, we assume unbounded URL length and no redirect-hop limit; Section~\ref{sec:discussion} examines Chromium's physical resource bounds.
+
+\section{Direct Compilations}
+\label{sec:tm}
+
+\subsection{Single-Tape Turing Machines}
+A deterministic single-tape Turing machine~\cite{turing1936computable} is a tuple
+\[
+\mathcal{M} = (Q, \Gamma, B, \delta, q_0, Q_{\mathrm{halt}}),
+\]
+where $Q$ is a finite set of states ($q_0 \in Q$, $Q_{\mathrm{halt}} \subseteq Q$), $\Gamma$ is a finite tape alphabet with blank symbol $B \in \Gamma$, and $\delta : (Q \setminus Q_{\mathrm{halt}}) \times \Gamma \rightharpoonup Q \times \Gamma \times \{L, R\}$ is a partial transition function. Without loss of generality, rename states and symbols so that $Q \subseteq [A\text{-}Za\text{-}z0\text{-}9]^+$ and $\Gamma \subseteq [A\text{-}Za\text{-}z0\text{-}9\text{-}]$ (excluding \texttt{\_} and all RE2 metacharacters).
+
+We adopt finite-window configuration semantics: a configuration is a triple $C = (l, q, r) \in \Gamma^* \times Q \times \Gamma^+$ with $r = a r'$ ($a \in \Gamma$ under the head). For $q \notin Q_{\mathrm{halt}}$ and $(q, a) \in \dom(\delta)$, the single-step relation $\vdash_{\mathcal{M}}$ has four exhaustive cases:
+\begin{align*}
+(l, q, a c r'') &\vdash_{\mathcal{M}} (l b, q', c r'') && \text{if } \delta(q,a)=(q',b,R), \\
+(l, q, a) &\vdash_{\mathcal{M}} (l b, q', B) && \text{if } \delta(q,a)=(q',b,R), \\
+(l' c, q, a r') &\vdash_{\mathcal{M}} (l', q', c b r') && \text{if } \delta(q,a)=(q',b,L), \\
+(\varepsilon, q, a r') &\vdash_{\mathcal{M}} (\varepsilon, q', B b r') && \text{if } \delta(q,a)=(q',b,L),
+\end{align*}
+where $c \in \Gamma$ and $l', r', r'' \in \Gamma^*$. Encode $C = (l, q, r)$ as
+\[
+\enc(l, q, r) = \texttt{http://127.0.0.1/tm/} \, l \, \texttt{\_} \, q \, \texttt{\_} \, r.
+\]
+Our compiler $\Phi_{\mathrm{TM}}(\mathcal{M})$ emits $2|\delta|$ transition rules ($c = \mathsf{true}$, \texttt{resourceTypes = ["main\_frame"]}):
+\begin{itemize}
+  \item For each $\delta(q, a) = (q', b, R)$:
+  \begin{enumerate}
+    \item Interior ($p = 3$): $\phi = \text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/tm/([\^{}\_]*)\_}}q\text{\scriptsize\texttt{\_}}a\text{\scriptsize\texttt{(.)(.*)\$}}$, $\sigma = \text{\scriptsize\texttt{http://127.0.0.1/tm/\textbackslash 1}}b\text{\scriptsize\texttt{\_}}q'\text{\scriptsize\texttt{\_\textbackslash 2\textbackslash 3}}$.
+    \item Right boundary ($p = 2$): $\phi = \text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/tm/([\^{}\_]*)\_}}q\text{\scriptsize\texttt{\_}}a\text{\scriptsize\texttt{\$}}$, $\sigma = \text{\scriptsize\texttt{http://127.0.0.1/tm/\textbackslash 1}}b\text{\scriptsize\texttt{\_}}q'\text{\scriptsize\texttt{\_}}B$.
+  \end{enumerate}
+  \item For each $\delta(q, a) = (q', b, L)$:
+  \begin{enumerate}
+    \item Interior ($p = 3$): $\phi = \text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/tm/([\^{}\_]*)(.)\_}}q\text{\scriptsize\texttt{\_}}a\text{\scriptsize\texttt{(.*)\$}}$, $\sigma = \text{\scriptsize\texttt{http://127.0.0.1/tm/\textbackslash 1\_}}q'\text{\scriptsize\texttt{\_\textbackslash 2}}b\text{\scriptsize\texttt{\textbackslash 3}}$.
+    \item Left boundary ($p = 2$): $\phi = \text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/tm/\_}}q\text{\scriptsize\texttt{\_}}a\text{\scriptsize\texttt{(.*)\$}}$, $\sigma = \text{\scriptsize\texttt{http://127.0.0.1/tm/\_}}q'\text{\scriptsize\texttt{\_}}Bb\text{\scriptsize\texttt{\textbackslash 1}}$.
+  \end{enumerate}
+\end{itemize}
+In real browsers, we append one Priority~1 catch-all display rule matching $\text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/tm/(.*)\$}}$ and redirecting to $\text{\scriptsize\texttt{data:text/html,<title>HALT:\textbackslash 1</title>}}$ so halting renders a readable page rather than a connection error ($2|\delta|+1$ rules total).
+
+\begin{lemma}[Unambiguous Matching]
+\label{lem:disjoint}
+For every finite-window configuration $C = (l, q, a r')$ of $\mathcal{M}$, at most one rule of priority $p \ge 2$ in $\Phi_{\mathrm{TM}}(\mathcal{M})$ matches $\enc(C)$.
+\end{lemma}
+
+\begin{proof}
+Because $l, a, r'$ and $q$ contain no \texttt{\_}, $\enc(C)$ contains exactly two underscores, uniquely delimiting $l$, $q$, and $ar'$. Determinism of $\mathcal{M}$ ensures at most one transition for $(q, a)$, and its interior and boundary rules partition $|r'| \ge 1$ vs.\ $|r'| = 0$ (right move) or $|l| \ge 1$ vs.\ $|l| = 0$ (left move: in \texttt{([\^{}\_]*)(.)\_}$q$, the group \texttt{(.)} can only match the character immediately before the first \texttt{\_}, or the first \texttt{\_} itself if it were immediately followed by another \texttt{\_}; the latter is impossible because $q \neq \varepsilon$ and $q$ contains no \texttt{\_}, so the interior rule matches iff $|l| \ge 1$).
+\end{proof}
+
+\begin{theorem}[Step-for-Step TM Simulation]
+\label{thm:tm}
+For any deterministic single-tape Turing machine $\mathcal{M}$ and initial configuration $C_0 = (\varepsilon, q_0, w)$ ($w \in \Gamma^+$), $R = \Phi_{\mathrm{TM}}(\mathcal{M})$ consists of $2|\delta|$ valid RE2 rules (or $2|\delta|+1$ with the Priority~1 display rule) and satisfies, for every $t \ge 0$ before halting,
+\[
+C_0 \vdash_{\mathcal{M}}^t C_t \iff \enc(C_0) \to_R^t \enc(C_t).
+\]
+Furthermore, $\mathcal{M}$ halts in $C_t$ if and only if $\enc(C_t)$ is terminal under the $2|\delta|$ transition rules (or triggers the Priority~1 display rule in one additional step).
+\end{theorem}
+
+\begin{proof}
+By induction on $t$. For any non-halting $C_t$, the construction provides a matching rule of priority $p \ge 2$ for the applicable case of $\vdash_{\mathcal{M}}$, and Lemma~\ref{lem:disjoint} guarantees it is the only one, whose substitution matches the corresponding case of $\vdash_{\mathcal{M}}$ verbatim. Upon halting, no rule of priority $p \ge 2$ matches. All patterns use only anchors, literals, \texttt{.}, negated character classes, Kleene star, and capturing groups, so every rule is valid RE2.\footnote{Because $\Gamma$ may contain digits, a template such as \texttt{\textbackslash 1}$b$ with $b = \texttt{1}$ is literally \texttt{\textbackslash 11}. RE2's rewrite syntax (and hence DNR's \texttt{regexSubstitution}) reads only a single digit after the backslash, so this denotes group~1 followed by the literal \texttt{1}, as intended. Engines that read multi-digit group references (e.g., Python's \texttt{re}) would interpret it as group~11.}
+\end{proof}
+
+Note that while Theorem~\ref{thm:tm} achieves a 1:1 step count and $O(|l|+|r|)$ URL length, each step runs RE2 matching and copies the URL string in $O(|u|)$ time; total bit-level work for a $T$-step, $S$-space computation is therefore $O(T \cdot S)$ (at most quadratic in $T$).
+
+\subsection{Direct 2-Tag System Compilation}
+\label{sec:2tag}
+A Post 2-Tag system $T = (\Sigma, P, H)$ deletes the first two symbols of a word $w = a b w'$ ($|w| \ge 2$, $a \notin H$) and appends $P(a) \in \Sigma^*$ to $w'$. Encoding $w$ as \texttt{http://127.0.0.1/t/}$w$, each non-halting symbol $a \in \Sigma \setminus H$ compiles to a single Priority~2 rule:
+\begin{align*}
+\phi &= \text{\scriptsize\texttt{\^{}http://127\textbackslash.0\textbackslash.0\textbackslash.1/t/}}a\text{\scriptsize\texttt{.(.*)\$}}, \\
+\sigma &= \text{\scriptsize\texttt{http://127.0.0.1/t/\textbackslash 1}}P(a),
+\end{align*}
+plus one Priority~1 display rule ($|\Sigma \setminus H| + 1$ rules total). We use this direct compiler for the 4-rule Collatz benchmark in Section~\ref{sec:eval}.
+
+\section{Fixed-Ruleset Universality in Two (and Three) Rules}
+\label{sec:utm}
+
+Manifest V3 caps static regex rules at \texttt{MAX\_NUMBER\_OF\_REGEX\_RULES = 1000}~\cite{chrome-dnr}. We eliminate any dependence on machine size by constructing a \emph{fixed} universal machine simulating Cook's \emph{Cyclic Tag Systems} (CTS)~\cite{cook2004universality}.
+
+A CTS consists of a cyclic list of binary productions $P = (p_0, \dots, p_{m-1})$ with $p_i \in \{0, 1\}^*$ ($m \ge 2$) and a data word $w \in \{0, 1\}^*$. At each step, if $w = \varepsilon$, the system halts; otherwise $P$ rotates left to $(p_1, \dots, p_{m-1}, p_0)$, the leading bit $b$ of $w = bw'$ is deleted, and $p_0$ is appended to $w'$ iff $b = 1$. Encode $(P, w)$ as
+\[
+\enc_{\mathrm{CTS}}(P, w) = \text{\footnotesize\texttt{http://127.0.0.1/cts/}} \, p_0 \texttt{,} \dots \texttt{,} p_{m-1} \texttt{/} \, w.
+\]
+Let $R_{\mathrm{UTM}}$ denote the fixed ruleset in Figure~\ref{fig:utm} (an identical JSON object to the \texttt{rules.json} executed in Section~\ref{sec:eval}). Under Definition~1's abstract semantics, \textbf{Rules~1 and~2 alone are already universal}: when $w = \varepsilon$, neither rule matches and the URL is terminal. Rule~3 is included solely as a browser display rule so that halting renders an HTML page instead of a failed loopback request.
+
+\begin{figure*}[t]
+\begin{lstlisting}
+[
+  {"id": 1, "priority": 2,
+   "action": {"type": "redirect", "redirect": {
+     "regexSubstitution": "data:text/html,<title>RUN:\\3\\1</title><meta http-equiv='refresh' content='0;url=http://127.0.0.1/cts/\\2,\\1/\\3\\1'>"}},
+   "condition": {"regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/1([01]*)$",
+     "isUrlFilterCaseSensitive": true, "resourceTypes": ["main_frame"]}},
+  {"id": 2, "priority": 2,
+   "action": {"type": "redirect", "redirect": {
+     "regexSubstitution": "data:text/html,<title>RUN:\\3</title><meta http-equiv='refresh' content='0;url=http://127.0.0.1/cts/\\2,\\1/\\3'>"}},
+   "condition": {"regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/0([01]*)$",
+     "isUrlFilterCaseSensitive": true, "resourceTypes": ["main_frame"]}},
+  {"id": 3, "priority": 1,
+   "action": {"type": "redirect", "redirect": {
+     "regexSubstitution": "data:text/html,<title>HALT:\\2</title><h1>HALT: \\2</h1>"}},
+   "condition": {"regexFilter": "^http://127\\.0\\.0\\.1/cts/([^/]*)/(.*)$",
+     "isUrlFilterCaseSensitive": true, "resourceTypes": ["main_frame"]}}
+]
+\end{lstlisting}
+\caption{Exact 3-rule universal MV3 DNR ruleset $R_{\mathrm{UTM}}$ executed in Demos~0a and~0b (trampoline mode). In the abstract model (idealized unbounded redirects), Rules~1 and~2 alone—redirecting directly to \texttt{http://127.0.0.1/cts/\textbackslash 2,\textbackslash 1/\textbackslash 3\textbackslash 1} and \texttt{http://127.0.0.1/cts/\textbackslash 2,\textbackslash 1/\textbackslash 3}—are already Turing-universal; Rule~3 is purely a browser display rule.}
+\label{fig:utm}
+\end{figure*}
+
+\begin{theorem}[2-Rule Abstract / 3-Rule Practical Universal DNR Machine]
+\label{thm:utm}
+Under idealized redirect semantics, Rules~1 and~2 of $R_{\mathrm{UTM}}$ simulate every Cyclic Tag System $(P_0, w_0)$ with $|P_0| \ge 2$ step-for-step: for every $t \ge 0$ prior to halting,
+\begin{align*}
+(P_0, w_0) &\to_{\mathrm{CTS}}^t (P_t, w_t) \\
+&\iff \enc_{\mathrm{CTS}}(P_0, w_0) \to_{R_{\mathrm{UTM}}}^t \enc_{\mathrm{CTS}}(P_t, w_t),
+\end{align*}
+and $(P_t, w_t)$ halts ($w_t = \varepsilon$) if and only if $\enc_{\mathrm{CTS}}(P_t, w_t)$ is terminal under Rules~1--2 (or triggers Rule~3 in one additional step). Hence $R_{\mathrm{UTM}}$ is Turing-universal.
+\end{theorem}
+
+\begin{proof}
+Each production $p_i \in \{0,1\}^*$ contains neither \texttt{,} nor \texttt{/}. Thus \texttt{([01]*),([\^{}/]*)} splits the program uniquely at the first comma with $\backslash 1 = p_0$ and $\backslash 2 = p_1\texttt{,}\dots\texttt{,}p_{m-1}$. Rules~1 and~2 are disjoint on the leading bit of $w$ and perform the exact CTS rotation and conditional append (reusing $\backslash 1$ twice in Rule~1, supported natively by RE2). When $w_t = \varepsilon$, neither Rule~1 nor Rule~2 matches.
+
+Universality follows from Cook's proof that Cyclic Tag Systems simulate arbitrary 2-Tag systems~\cite{cook2004universality} (encoding each symbol $a_i$ of a $k$-symbol 2-Tag system, $k \ge 1$, as the $k$-bit one-hot word $0^i 1 0^{k-1-i}$ with $2k \ge 2$ productions: $k$ encoded productions followed by $k$ empty productions to discard the second deleted symbol), combined with Minsky's and Cocke--Minsky's proofs that 2-Tag systems simulate arbitrary Turing machines~\cite{minsky1961tag,cocke1964universality}. Under this encoding, even-length 2-Tag systems that drain their queue to $\varepsilon$ upon halting map directly to $w = \varepsilon$ halting in the CTS. (Note that Cocke--Minsky's reduction incurs exponential time overhead; polynomial-time CTS simulations also exist via different encodings~\cite{neary2006p}.)
+\end{proof}
+
+\begin{corollary}[Undecidability of Redirect-Loop Detection]
+\label{cor:undecidable}
+Given a static MV3 DNR ruleset $R$ and a starting URL $u_0$, deciding whether $u_0$ triggers an infinite redirect chain under idealized DNR semantics is undecidable.
+\end{corollary}
+
+\begin{proof}
+Immediate by reduction from the Halting Problem via Theorem~\ref{thm:tm}: for any deterministic single-tape Turing machine $\mathcal{M}$ and initial configuration $C_0$, $u_0 = \enc(C_0)$ diverges under $R = \Phi_{\mathrm{TM}}(\mathcal{M})$ if and only if $\mathcal{M}$ fails to halt on $C_0$.
+\end{proof}
+
+\section{Real-Browser Trampoline and Batching}
+\label{sec:trampoline}
+
+In Chromium's network stack (\texttt{net/url\_request/url\_request.h}~\cite{chromium-src}), a single navigation aborts after \texttt{kMaxRedirects = 20} consecutive redirects (matching the WHATWG Fetch Standard). Wrapping a rule's target URL in a minimal \texttt{data:} document
+\begin{quote}\footnotesize\ttfamily
+data:text/html,<meta http-equiv='refresh'\\
+\quad content='0;url=...'>
+\end{quote}
+commits a new HTML document and initiates a fresh navigation, resetting the redirect counter to zero. In real Chromium, unbounded computation therefore relies on \emph{zero-JS DNR plus this non-computing, state-carrying HTML meta-refresh trampoline}.
+
+To accelerate execution beyond the $\approx 14$--$16$~steps/s of per-step document commits, we construct a \emph{$B$-step batched ruleset} $R^{(B)}$. We conservatively restrict our compiler to $1 \le B \le 18$ to stay safely below \texttt{kMaxRedirects = 20} (in practice, $B=15$ reaches $\approx 162$--$190$~steps/s). Prepend a one-character hop counter $h \in \{0, \dots, B-1\}$ to the URL path (e.g., \texttt{/cts/}$h$\texttt{/}$P$\texttt{/}$w$). For each transition rule $(\phi, \sigma)$ of the unbatched ruleset $R$:
+\begin{itemize}
+  \item For $h \in \{0, \dots, B-2\}$, emit a direct HTTP redirect rule matching path prefix \texttt{/$h$/} and redirecting to \texttt{/}$(h+1)$\texttt{/}$\sigma_{\mathrm{tail}}$;
+  \item For $h = B-1$, emit a trampoline rule matching \texttt{/}$(B-1)$\texttt{/} and redirecting to \texttt{data:text/html,<meta http-equiv='refresh' content='0;url=.../0/}$\sigma_{\mathrm{tail}}$\texttt{'>}.
+\end{itemize}
+One Priority~1 display rule matches any hop counter \texttt{/[0-9a-h]/}. Note that batching multiplies the transition rule count by $B$: $R_{\mathrm{UTM}}^{(B)}$ uses $2B+1$ rules (e.g., 31 rules at $B=15$), and $\Phi_{\mathrm{TM}}^{(B)}(\mathcal{M})$ uses $2B|\delta|+1$ rules.
+
+\begin{proposition}[Batched Equivalence, Redirect Bound, and Encoding Invariance]
+\label{prop:trampoline}
+For any $1 \le B \le 18$ and unbatched ruleset $R \in \{\Phi_{\mathrm{TM}}(\mathcal{M}), R_{\mathrm{UTM}}\}$, the batched ruleset $R^{(B)}$ satisfies three properties:
+\begin{enumerate}
+  \item \emph{Step Equivalence:} Dropping the hop counter $h$ yields a step-for-step bijection between executions of $R^{(B)}$ (starting at $h=0$) and executions of $R$.
+  \item \emph{Redirect Bound:} Every navigation performs at most $B \le 18 < 20$ consecutive redirects before committing a \texttt{data:} document (either a trampoline or the halt page).
+  \item \emph{Encoding Invariance:} Every reachable path segment lies strictly in $[A\text{-}Za\text{-}z0\text{-}9\texttt{-}\_\texttt{,}]^*$, containing none of \texttt{.}, \texttt{'}, \texttt{<}, \texttt{>}, or \texttt{\%}, so RFC~3986 path normalization and HTML attribute parsing preserve the encoded state verbatim.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Define the projection $\pi$ that strips the hop-counter segment \texttt{/$h$/} from a batched URL (leaving the unbatched configuration URL). We prove by induction on $t \ge 0$ that $u_0^{(B)} \to_{R^{(B)}}^t u_t^{(B)}$ iff $\pi(u_0^{(B)}) \to_R^t \pi(u_t^{(B)})$ with hop counter $h_t = t \bmod B$. The base case $t=0$ holds since $h_0 = 0$. For the inductive step, every transition rule at hop $h_t$ applies the identical RE2 capture and substitution on the configuration suffix while deterministically advancing $h_{t+1} = (h_t + 1) \bmod B$; when no transition matches, Priority~1 halts at the same projected configuration. (2) Counting the final HTTP-to-\texttt{data:} redirect itself, a full cycle performs $B-1$ HTTP-to-HTTP redirects (hops $0 \dots B-2$) plus $1$ HTTP-to-\texttt{data:} trampoline redirect (hop $B-1$), totaling exactly $B$ redirects. If the machine halts at hop $k \le B-1$, the Priority~1 rule emits an HTTP-to-\texttt{data:} redirect after $k$ prior hops, totaling $k+1 \le B$ redirects. (3) Follows by induction over the restricted alphabet of the initial path and all substitution templates.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrrlr@{}}
+\toprule
+Benchmark & Model \& Program & Mode & DNR Rules & Steps & Verification / Halted Output & Wall Time \\
+\midrule
+Demo 0a & Universal CTS: \texttt{DrainDouble(3)} & Pure ($B=1$) & \textbf{3} (Fig.~\ref{fig:utm}) & 80 & 80/80 CDP trace exact (peak 6\,\texttt{bx} $\to \varepsilon$) & 5.17\,s \\
+Demo 0b & Universal CTS: \texttt{DrainAdd(2, 3)} & Pure ($B=1$) & \textbf{3} (same) & 110 & 110/110 CDP trace exact (peak 5\,\texttt{cx} $\to \varepsilon$) & 8.08\,s \\
+Demo 0c & Universal CTS: \texttt{DrainAdd(2, 3)} & Fast ($B=15$) & 31 ($R_{\mathrm{UTM}}^{(15)}$) & 110 & 110/110 CDP trace exact (peak 5\,\texttt{cx} $\to \varepsilon$) & 0.68\,s \\
+Demo 1a & Direct 2-Tag: Collatz $n=6$~\cite{demol2008tag} & Pure ($B=1$) & 4 & 30 & \texttt{a} & 2.15\,s \\
+Demo 1b & Direct 2-Tag: Collatz $n=7$~\cite{demol2008tag} & Fast ($B=15$) & 46 & 128 & \texttt{a} & 0.74\,s \\
+Demo 2a & Direct TM: \texttt{UnaryMul(3, 4)} & Fast ($B=15$) & 781 (53 pure) & 338 & \texttt{111x1111-111111111111} ($12$) & 1.78\,s \\
+Demo 2b & Direct TM: \texttt{UnaryMul(2, 5)} & Fast ($B=15$) & 781 (53 pure) & 272 & \texttt{11x11111-1111111111} ($10$) & 1.65\,s \\
+\bottomrule
+\end{tabular}
+\caption{Single-run end-to-end verification on Windows~10 (build~19045) in headless Microsoft Edge~158.0.4370.61 (Chromium~158) using unpacked zero-JS MV3 extensions (\texttt{manifest.json} and \texttt{rules.json} only, zero backend servers). All seven wall times are measured uniformly from CDP \texttt{Page.navigate} to halt (excluding browser startup). For Demos~0a--0c, a zero-dependency CDP WebSocket listener (\texttt{Network.requestWillBeSent}) verified every intermediate step against our Python reference simulator.}
+\label{tab:eval}
+\end{table*}
+
+\section{Experimental Verification}
+\label{sec:eval}
+
+We implemented all three compilers (\texttt{dnr\_turing.py}) and a portable test harness (\texttt{run\_demos.py}) that discovers a local Chromium binary and loads each compiled zero-JS extension via \texttt{--load-extension}. Because branded Google Chrome~137+ disables the \texttt{--load-extension} command-line flag, all automated benchmarks were executed on Windows~10 (build~19045) in Microsoft Edge~158.0.4370.61 (Chromium~158), which shares Chromium's upstream \texttt{declarative\_net\_request} C++ implementation.
+
+Table~\ref{tab:eval} reports seven single-run live benchmarks, all timed uniformly from CDP \texttt{Page.navigate} to halt. For Demos~0a--0c, we compile two intentionally draining 2-Tag toy programs---\texttt{DrainDouble(3)} (which expands 3 \texttt{ax} pairs to 6 \texttt{bx} pairs before draining to $\varepsilon$ in 80 CTS steps) and \texttt{DrainAdd(2, 3)} (which sums $2+3$ into 5 \texttt{cx} pairs before draining to $\varepsilon$ in 110 CTS steps)---via Cook's pure $\{0,1\}$ reduction. Because checking only the final empty string $\varepsilon$ would not prove that intermediate computation occurred, our harness attaches a CDP WebSocket listener to \texttt{about:blank} before navigating and records every \texttt{Network.requestWillBeSent} URL. All 80/80 steps (Demo~0a) and 110/110 steps (Demos~0b and~0c) match the Python reference trace verbatim, including the intermediate peak configurations encoding $2 \times 3 = 6$ and $2 + 3 = 5$. Notably, Demo~0c exercises the batched universal ruleset $R_{\mathrm{UTM}}^{(15)}$ (31 rules), completing 110 steps in 0.68\,s ($\approx 162$~steps/s). Demos~1a--1b run De~Mol's 3-symbol Collatz 2-Tag system~\cite{demol2008tag} via Section~\ref{sec:2tag} (128 steps in 0.74\,s at $B=15$), and Demos~2a--2b execute a 26-transition single-tape Turing machine for unary multiplication via Theorem~\ref{thm:tm} ($B=15$, 781 rules), completing 338 steps in 1.78\,s ($\approx 190$~steps/s). Our automated test suite (5 unit and live-browser integration tests, covering 3 end-to-end browser runs with full CDP trace checks for Demos~0a and~0b plus Demo~2a) passes in 19.52\,s.
+
+\paragraph{Mechanized proofs.} We additionally mechanized Lemma~\ref{lem:disjoint}, Theorem~\ref{thm:tm}, and Theorem~\ref{thm:utm} in Lean~4 (core library only, no \texttt{sorry}), relative to a relational semantics of anchored regular expressions with capturing groups, with each substitution template modeled as a function of the captured substrings: one-step simulation in both directions, $n$-step run correspondence, halting equivalence, and uniqueness of the firing rule, for the regexes and (unwrapped) redirect targets emitted by our compilers. The match and rewrite semantics of RE2 inside Chromium and the universality reductions of Cook and Cocke--Minsky are assumed rather than mechanized; Proposition~\ref{prop:trampoline} is instead checked by randomized multi-step testing of the emitted batched rulesets against reference simulators. The compilers, test harness, and Lean development are provided as supplementary material.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Our construction is an instance of string-rewriting universality in the tradition of Markov algorithms~\cite{markov1954theory} and accidental Turing-completeness results such as Dolan's single-instruction \texttt{mov}~\cite{dolan2013mov}. The contemporary twist is that Manifest V3's \dnr{} was engineered to replace imperative per-request JavaScript with a fast, strictly regular matching engine, yet two JSON redirect rules (three with a browser display rule) suffice for universal computation.
+
+As with any physical machine, Chromium enforces finite resource bounds. First, Chromium caps URL length at \texttt{url::kMaxURLChars} $= 2 \times 1024^2 = 2{,}097{,}152$ characters (\texttt{url/url\_constants.h}~\cite{chromium-src}). This gives a theoretical tape ceiling of roughly $2 \times 10^6$ characters under direct HTTP redirects, or roughly half that in the trampoline listing of Figure~\ref{fig:utm} because \texttt{<title>RUN:...} duplicates the data string (our TM trampoline rules additionally echo the configuration in the page body, carrying three copies and thus roughly a third of the ceiling; omitting these display copies restores the full $\approx 2$\,MB theoretical ceiling); our live experiments exercised tapes of a few hundred characters rather than testing this upper limit. Second, the \dnr{} API enforces an internal per-rule RE2 compiled-memory limit (exposed via \texttt{UnsupportedRegexReason.memoryLimitExceeded} in \texttt{isRegexSupported()}~\cite{chrome-dnr}); for fixed state-name length, our regexes have small, fixed syntactic structure and are accepted well within this budget. Third, MV3's 1,000-rule static regex cap is bypassed entirely by Theorem~\ref{thm:utm}.
+
+From a security standpoint, this construction is neither a sandbox escape nor a data-exfiltration vector: DNR still cannot inspect response bodies or read arbitrary page DOM state. What it illustrates is a general systems lesson: restricting a pattern matcher to strictly regular, linear-time expressions does not prevent universal computation once outputs are permitted to feed back as inputs. Deprecating JavaScript in browser extensions may therefore still be viable---provided someone else writes the compiler.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

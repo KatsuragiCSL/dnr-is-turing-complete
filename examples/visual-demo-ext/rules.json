@@ -1,0 +1,1022 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\3\\1</title><meta http-equiv='refresh' content='0.1;url=http://127.0.0.1/cts/\\2,\\1/\\3\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Universal Cyclic Tag Machine (3 Rules) (Zero JS, Zero Server)</div><div>\\3\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/1([01]*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\3</title><meta http-equiv='refresh' content='0.1;url=http://127.0.0.1/cts/\\2,\\1/\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Universal Cyclic Tag Machine (3 Rules) (Zero JS, Zero Server)</div><div>\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([01]*),([^/]*)/0([01]*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>HALT:\\2</title><body style='background:black;color:cyan;font-family:monospace;padding:48px;font-size:32px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Universal Cyclic Tag Machine (3 Rules) - HALTED</div><div>\\2</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/cts/([^/]*)/(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1bc</title><meta http-equiv='refresh' content='0.15;url=http://127.0.0.1/t/\\1bc'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Collatz 2-Tag System (4 Rules) (Zero JS, Zero Server)</div><div>\\1bc</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/t/a.(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1a</title><meta http-equiv='refresh' content='0.15;url=http://127.0.0.1/t/\\1a'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Collatz 2-Tag System (4 Rules) (Zero JS, Zero Server)</div><div>\\1a</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/t/b.(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1aaa</title><meta http-equiv='refresh' content='0.15;url=http://127.0.0.1/t/\\1aaa'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Collatz 2-Tag System (4 Rules) (Zero JS, Zero Server)</div><div>\\1aaa</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/t/c.(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>HALT:\\1</title><body style='background:black;color:cyan;font-family:monospace;padding:48px;font-size:32px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Collatz 2-Tag System (4 Rules) - HALTED</div><div>\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/t/(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1X_q1_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1X_q1_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1X_q1_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q0_1(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1X_q1_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1X_q1_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1X_q1_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q0_1$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1X_q0_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1X_q0_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1X_q0_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q0_X(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1X_q0_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1X_q0_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1X_q0_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q0_X$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_qDone_\\2x\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_qDone_\\2x\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_qDone_\\2x\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q0_x(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_qDone_Bx\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_qDone_Bx\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_qDone_Bx\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q0_x(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q1_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q1_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q1_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q1_1(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q1_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q1_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q1_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q1_1$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1x_q2_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1x_q2_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1x_q2_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q1_x(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1x_q2_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1x_q2_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1x_q2_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q1_x$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q5_\\2-\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q5_\\2-\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q5_\\2-\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q2_\\-(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q5_B-\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q5_B-\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q5_B-\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q2_\\-(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q3_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q3_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q3_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q2_1(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q3_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q3_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q3_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q2_1$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q5_\\2-\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q5_\\2-\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q5_\\2-\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q2_B(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q5_B-\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q5_B-\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q5_B-\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q2_B(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q2_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q2_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q2_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q2_Y(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q2_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q2_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q2_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q2_Y$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1-_q3b_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1-_q3b_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1-_q3b_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_\\-(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1-_q3b_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1-_q3b_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1-_q3b_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_\\-$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q3_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q3_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q3_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_1(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q3_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q3_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q3_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_1$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1-_q3b_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1-_q3b_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1-_q3b_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_B(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1-_q3b_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1-_q3b_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1-_q3b_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_B$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q3_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q3_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q3_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_Y(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1Y_q3_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1Y_q3_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1Y_q3_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3_Y$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q3b_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q3b_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q3b_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3b_1(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\11_q3b_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\11_q3b_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\11_q3b_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q3b_1$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q4_\\21\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q4_\\21\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q4_\\21\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q3b_B(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q4_B1\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q4_B1\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q4_B1\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q3b_B(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q4_\\2-\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q4_\\2-\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q4_\\2-\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q4_\\-(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q4_B-\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q4_B-\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q4_B-\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q4_\\-(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q4_\\21\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q4_\\21\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q4_\\21\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q4_1(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q4_B1\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q4_B1\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q4_B1\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q4_1(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q4_\\2Y\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q4_\\2Y\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q4_\\2Y\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q4_Y(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q4_BY\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q4_BY\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q4_BY\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q4_Y(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1x_q2_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1x_q2_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1x_q2_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q4_x(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1x_q2_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1x_q2_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1x_q2_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q4_x$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q5_\\21\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q5_\\21\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q5_\\21\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q5_Y(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q5_B1\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q5_B1\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q5_B1\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q5_Y(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q6_\\2x\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q6_\\2x\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q6_\\2x\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q5_x(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q6_Bx\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q6_Bx\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q6_Bx\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q5_x(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q6_\\21\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q6_\\21\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q6_\\21\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q6_1(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 51,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q6_B1\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q6_B1\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q6_B1\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q6_1(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1B_q0_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1B_q0_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1B_q0_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q6_B(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 53,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1B_q0_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1B_q0_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1B_q0_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_q6_B$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_q6_\\2X\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_q6_\\2X\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_q6_\\2X\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_q6_X(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_q6_BX\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_q6_BX\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_q6_BX\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_q6_X(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1B_qHalt_\\2\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1B_qHalt_\\2\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1B_qHalt_\\2\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_qDone_B(.)(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 57,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1B_qHalt_B</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1B_qHalt_B'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1B_qHalt_B</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)_qDone_B$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:\\1_qDone_\\21\\3</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/\\1_qDone_\\21\\3'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>\\1_qDone_\\21\\3</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/([^_]*)(.)_qDone_X(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 59,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>RUN:_qDone_B1\\1</title><meta http-equiv='refresh' content='0.05;url=http://127.0.0.1/tm/_qDone_B1\\1'><body style='background:black;color:lime;font-family:monospace;padding:48px;font-size:28px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) (Zero JS, Zero Server)</div><div>_qDone_B1\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/_qDone_X(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 60,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "data:text/html,<title>HALT:\\1</title><body style='background:black;color:cyan;font-family:monospace;padding:48px;font-size:32px;word-break:break-all'><div style='color:gray;font-size:16px;margin-bottom:16px'>Single-Tape Turing Machine (Unary Multiply) - HALTED</div><div>\\1</div></body>"
+      }
+    },
+    "condition": {
+      "regexFilter": "^http://127\\.0\\.0\\.1/tm/(.*)$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]
